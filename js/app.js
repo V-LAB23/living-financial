@@ -1,21 +1,48 @@
 let active='home',selectedGroup=0;
 const $=id=>document.getElementById(id);
 function renderSkeleton(id){const heads=id==='rka'?['Rincian belanja','Volume','Satuan','Harga satuan','Pagu']:['Jenis belanja','Pagu',...months.map(x=>x.slice(0,3)),'Total','Sisa'];return `<div class="tablewrap" tabindex="0" aria-label="Contoh struktur tabel"><table><thead><tr>${heads.map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${['ATK','Bahan Cetak','Makan Minum Rapat','Honorarium','Perjalanan Dinas'].map(s=>`<tr><td>${s}</td>${Array(heads.length-1).fill('<td>—</td>').join('')}</tr>`).join('')}</tbody></table></div>`;}
-function nav(){for(const id of ['topnav','sidenav','mobile-nav']){$(id).innerHTML=navs.map(a=>`<button class="${id==='topnav'?'':'nav'} ${active===a.id?'active':''}" data-route="${a.id}" ${active===a.id?'aria-current="page"':''}>${id==='topnav'?'':icon(a.id)}<span>${id==='mobile-nav'&&a.id==='guard'?'Penjagaan':a.title}</span></button>`).join('');}}
+function nav(){for(const id of ['topnav','sidenav']){$(id).innerHTML=navs.map(a=>`<button class="${id==='topnav'?'':'nav'} ${active===a.id?'active':''}" data-route="${a.id}" ${active===a.id?'aria-current="page"':''}>${id==='topnav'?'':icon(a.id)}<span>${a.title}</span></button>`).join('');}}
 function renderModule(){const a=modules.find(x=>x.id===active);$('detailcontent').innerHTML=`<h1 class="detail-title" tabindex="-1">${a.title}</h1><p>${a.desc}</p><div class="subgrid" aria-label="Pilih unit kerja">${groups.map((g,i)=>`<button class="groupcard" data-group="${i}" aria-pressed="${selectedGroup===i}"><small>${g[0]}</small><b>Rp${fmt(g[1])}</b><p>${g[0]==='DBHCHT'?'Pekerjaan tambahan':'3 SSK'} · simulasi</p></button>`).join('')}</div><div class="detail-summary"><b>${groups[selectedGroup][0]}</b> · <span class="muted">${selectedGroup===3?'Pekerjaan tambahan':'Subbagian · 3 SSK'}</span></div>${window.LIFI_MODULES[active](groups[selectedGroup])}`;}
-function go(id,focus=false){if(!navs.some(a=>a.id===id))id='home';active=id;document.querySelectorAll('.page').forEach(el=>el.classList.toggle('active',el.id===(id==='home'?'home':'detail')));nav();if(id!=='home')renderModule();document.title=(id==='home'?'Dashboard':modules.find(a=>a.id===id).title)+' · LIFI';window.scrollTo(0,0);if(focus){const target=id==='home'?$('main'):$('detailcontent').querySelector('h1');target.focus({preventScroll:true});}}
+function go(id,focus=false){if(!navs.some(a=>a.id===id))id='home';active=id;document.querySelectorAll('.page').forEach(el=>el.classList.toggle('active',el.id===(id==='home'?'home':'detail')));nav();if(id!=='home')renderModule();document.title=(id==='home'?'Dashboard':modules.find(a=>a.id===id).title)+' · LIFI';$('main').scrollTo({top:0,left:0,behavior:'instant'});if(focus){const target=id==='home'?$('main'):$('detailcontent').querySelector('h1');target.focus({preventScroll:true});}syncMotion();}
 function route(){go(location.hash.slice(1)||'home');}
-function setTheme(dark){document.body.classList.toggle('dark',dark);document.querySelectorAll('[data-action="theme"]').forEach(b=>{b.setAttribute('aria-pressed',String(dark));b.setAttribute('aria-label',dark?'Aktifkan mode terang':'Aktifkan mode gelap');if(b.classList.contains('iconbtn'))b.textContent=dark?'☀':'☾';else b.textContent=dark?'☀  Mode terang':'☾  Mode gelap';});try{localStorage.setItem('lifi-theme',dark?'dark':'light')}catch{}}
-function tick(){const d=new Date(),opt={timeZone:'Asia/Jakarta'};$('clock').innerHTML=`<span class="clock-date">${new Intl.DateTimeFormat('id-ID',{...opt,dateStyle:'medium'}).format(d)}</span><span class="clock-time">${new Intl.DateTimeFormat('en-GB',{...opt,hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(d)} WIB</span>`;}
-setupDashboard();let dark=false;try{dark=localStorage.getItem('lifi-theme')==='dark'}catch{}setTheme(dark);tick();setInterval(tick,1000);route();window.addEventListener('hashchange',route);
-document.addEventListener('click',e=>{if(e.target.closest('.skip')){e.preventDefault();$('main').focus();return;}const b=e.target.closest('button');if(!b)return;if(b.dataset.action==='theme'){setTheme(!document.body.classList.contains('dark'));return;}if(b.dataset.route){const id=b.dataset.route;if(location.hash.slice(1)!==id)location.hash=id;else go(id);return;}if(b.dataset.group!==undefined){selectedGroup=+b.dataset.group;renderModule();document.querySelector(`[data-group="${selectedGroup}"]`).focus({preventScroll:true});}});
-// Event-driven parallax: at most one pending frame; no perpetual JS loop.
+function setTheme(dark){document.body.classList.toggle('dark',dark);document.querySelectorAll('[data-action="theme"]').forEach(b=>{b.setAttribute('aria-pressed',String(dark));b.setAttribute('aria-label',dark?'Aktifkan mode terang':'Aktifkan mode gelap');if(b.classList.contains('iconbtn'))b.textContent=dark?'☀':'☾';else b.textContent=dark?'☀  Ubah mode terang':'☾  Ubah mode gelap';});try{localStorage.setItem('lifi-theme',dark?'dark':'light')}catch{}}
+const dateFmt=new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',dateStyle:'medium'}),timeFmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Jakarta',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+function tick(){const d=new Date();if(!$('clock').firstElementChild)$('clock').innerHTML='<span class="clock-date"></span><span class="clock-time"></span>';$('clock').firstElementChild.textContent=dateFmt.format(d);$('clock').lastElementChild.textContent=timeFmt.format(d)+' WIB';}
+
+
+document.addEventListener('click',e=>{
+  if(e.target.closest('.skip')){e.preventDefault();$('main').focus();return;}
+  const b=e.target.closest('button,.module');
+  if(!b)return;
+  if(b.dataset.action==='theme'){setTheme(!document.body.classList.contains('dark'));return;}
+  if(b.dataset.route){
+    const id=b.dataset.route;
+    if(location.hash.slice(1)!==id)location.hash=id; else go(id);
+    return;
+  }
+  if(b.dataset.group!==undefined){selectedGroup=+b.dataset.group;renderModule();document.querySelector(`[data-group="${selectedGroup}"]`).focus({preventScroll:true});}
+});
+
+document.addEventListener('keydown',e=>{
+  const card=e.target.closest('.module');
+  if(card&&e.target===card&&(e.key==='Enter'||e.key===' ')){e.preventDefault();card.click();}
+});
+
 const motion=matchMedia('(prefers-reduced-motion: reduce)'), fine=matchMedia('(pointer:fine)');
-const ambient=document.querySelector('.ambient-layer'), hero=document.querySelector('.hero');let motionFrame=0,mx=0,my=0;
+const ambientLayers=[...document.querySelectorAll('.ambient-layer')], hero=document.querySelector('.hero');
+let motionFrame=0,mx=0,my=0;
 function motionAllowed(){return !motion.matches&&!document.hidden&&active==='home';}
-function scheduleMotion(x,y){if(!motionAllowed())return;mx=x;my=y;if(motionFrame)return;motionFrame=requestAnimationFrame(()=>{motionFrame=0;if(!motionAllowed())return;ambient.style.transform=`translate3d(${mx}px,${my}px,0)`;hero.style.setProperty('--x',`${-mx*.55}px`);hero.style.setProperty('--y',`${-my*.55}px`);});}
-function syncMotion(){const allowed=motionAllowed();document.body.classList.toggle('motion-paused',!allowed);if(!allowed){if(motionFrame)cancelAnimationFrame(motionFrame);motionFrame=0;ambient.style.transform='';hero.style.removeProperty('--x');hero.style.removeProperty('--y');}}
-document.addEventListener('pointermove',e=>{if(fine.matches&&e.pointerType==='mouse')scheduleMotion((e.clientX/innerWidth-.5)*36,(e.clientY/innerHeight-.5)*26);},{passive:true});
+function applyMotion(x,y){
+  if(ambientLayers[0]) ambientLayers[0].style.transform=`translate3d(${x*1.1}px,${y*1.1}px,0)`;
+  if(ambientLayers[1]) ambientLayers[1].style.transform=`translate3d(${x*.55}px,${y*.55}px,0)`;
+  if(hero){hero.style.setProperty('--x',`${-x*.5}px`);hero.style.setProperty('--y',`${-y*.5}px`);} 
+  
+}
+function scheduleMotion(x,y){if(!motionAllowed())return;mx=x;my=y;if(motionFrame)return;motionFrame=requestAnimationFrame(()=>{motionFrame=0;if(!motionAllowed())return;applyMotion(mx,my);});}
+function syncMotion(){const allowed=motionAllowed();document.body.classList.toggle('motion-paused',!allowed);if(!allowed){if(motionFrame)cancelAnimationFrame(motionFrame);motionFrame=0;applyMotion(0,0);}}
+document.addEventListener('pointermove',e=>{if(fine.matches&&e.pointerType==='mouse')scheduleMotion((e.clientX/innerWidth-.5)*44,(e.clientY/innerHeight-.5)*28);},{passive:true});
 document.documentElement.addEventListener('pointerleave',()=>scheduleMotion(0,0));
-window.addEventListener('scroll',()=>{if(!fine.matches)scheduleMotion(0,Math.min(16,scrollY*.035));},{passive:true});
-document.addEventListener('visibilitychange',syncMotion);window.addEventListener('hashchange',syncMotion);motion.addEventListener('change',syncMotion);syncMotion();
+
+document.addEventListener('visibilitychange',syncMotion);motion.addEventListener('change',syncMotion);syncMotion();
+
+setupDashboard();let dark=false;try{dark=localStorage.getItem('lifi-theme')==='dark'}catch{}setTheme(dark);tick();setInterval(tick,1000);route();window.addEventListener('hashchange',route);

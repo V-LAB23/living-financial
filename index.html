@@ -1,2 +1,156 @@
 <!doctype html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#F4F6FA"><meta name="description" content="LIFI Living Fiscal – demo dashboard pengelolaan anggaran."><title>LIFI · Living Fiscal</title><link rel="icon" type="image/svg+xml" href="assets/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/tokens.css"><link rel="stylesheet" href="css/components.css"><link rel="stylesheet" href="css/layout.css"><link rel="stylesheet" href="css/motion.css"></head><body><a class="skip" href="#main">Lewati ke konten</a><header><div class="brand"><img class="mark" src="assets/logo.svg" alt="LIFI"><div><b>Living Fiscal</b><small>Integrated Financial Workspace</small></div></div><nav class="topnav" id="topnav" aria-label="Navigasi utama"></nav><div class="headright"><div class="clock" id="clock"></div><button class="iconbtn" data-action="theme" aria-label="Ubah tema">◐</button><div class="avatar">KP</div><div class="profile"><b >KPKP2</b><p >Mode demo</p></div></div></header><div class="shell"><aside><div class="eyebrow navgroup" style="margin-top:0">Workspace</div><nav id="sidenav" aria-label="Navigasi samping"></nav><div class="sidebottom"><div class="connection"><b><span class="dot"></span>Koneksi database</b><small>Mode demo · belum terhubung Google Sheets</small></div><button class="themebtn" data-action="theme">◐ &nbsp; Ubah mode terang / gelap</button></div></aside><main id="main" tabindex="-1"><div class="ambient" aria-hidden="true"><div class="ambient-layer"><i></i><i></i></div></div><div class="workspace"><section class="page active" id="home"><div class="demo-banner"><span class="dot"></span>Mode demo · seluruh nominal adalah data simulasi, bukan data kedinasan.</div><div class="hero card"><div class="herotop"><span class="chip">LIFI · KPKP2 · TA 2027</span><span class="chip draft">DEMO RKA</span></div><h1>Living <span>Fiscal</span></h1><p>Perencanaan, pengendalian dan monitoring anggaran dalam satu workspace.</p><div class="herofoot"><span>Distribusi pagu simulasi</span><b id="heropagu">Rp800.000.000</b></div><div class="bar" id="distribution" aria-label="Distribusi pagu simulasi"></div><div class="herofoot" style="margin-top:7px"><span>3 subbagian · 9 SSK · DBHCHT pekerjaan tambahan</span><span>Ilustrasi struktur Draft RKA</span></div></div><div class="metricgrid" id="metrics"></div><div class="chart card"><div class="sectionhead"><div><h2>Fisik vs Keuangan</h2><p id="periodnote">Monitoring kumulatif · TA 2027</p></div><div class="filters"><select id="group" aria-label="Subbagian"><option value="all">Seluruh KPKP2</option><option value="0">TANBUNAK</option><option value="1">HANPAN</option><option value="2">KELAUTAN</option><option value="3">DBHCHT</option></select><select id="month" aria-label="Bulan"></select></div></div><div class="chartplot"><svg id="chartsvg" role="img" aria-label="Grafik belum tersedia" viewBox="0 0 1000 145" preserveAspectRatio="none"></svg><div class="emptychart"><b>Target dan realisasi belum tersedia</b><p>Grafik terisi setelah RKO dan data capaian tersedia.</p></div></div><div class="legend"><span><i style="background:#a8d6c6"></i>Target keuangan</span><span><i style="background:#9ebde7"></i>Realisasi keuangan</span><span><i style="background:#c9b8e4"></i>Target fisik</span><span><i style="background:#edc3a9"></i>Realisasi fisik</span></div></div><div class="sectionhead"><div><h2>Workspace Anggaran</h2><p>Pilih modul sesuai pekerjaanmu.</p></div><span class="muted" style="font-size:11px">3 modul</span></div><div id="modules" class="modules"></div><footer><b>Biro Perekonomian · Sekretariat Daerah Provinsi Jawa Tengah</b><br>Bagian KPKP2 &nbsp; · &nbsp; Living Fiscal 2027 · V0.2</footer></section><section class="page" id="detail"><div class="subpage card"><button class="back" data-route="home">← Kembali ke dashboard</button><div id="detailcontent"></div></div></section></div></main></div><nav class="mobile-nav" id="mobile-nav" aria-label="Navigasi mobile"></nav><script defer src="js/api.js"></script><script defer src="js/dashboard.js"></script><script defer src="modules/rka.js"></script><script defer src="modules/rko.js"></script><script defer src="modules/penjagaan.js"></script><script defer src="js/app.js"></script></body></html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#F4F6FA">
+  <meta name="description" content="LIFI Living Fiscal – demo dashboard pengelolaan anggaran.">
+  <title>LIFI · Living Fiscal</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png?v=05">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css?v=05">
+  <link rel="stylesheet" href="css/components.css?v=05">
+  <link rel="stylesheet" href="css/layout.css?v=05">
+  <link rel="stylesheet" href="css/motion.css?v=05">
+</head>
+<body>
+  <a class="skip" href="#main">Lewati ke konten</a>
+
+  <header>
+    <div class="brand">
+      <span class="mark" role="img" aria-label="LIFI — maskot dompet"></span>
+      <div class="brand-copy">
+        <b>Living Fiscal</b>
+        <small>Integrated Financial Workspace</small>
+      </div>
+    </div>
+    <nav class="topnav" id="topnav" aria-label="Navigasi utama"></nav>
+    <div class="headright">
+      <div class="clock" id="clock"></div>
+      <button class="iconbtn" data-action="theme" aria-label="Ubah tema">◐</button>
+      <div class="avatar">KP</div>
+      <div class="profile"><b>KPKP2</b><p>Mode demo</p></div>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside>
+      <div class="sidepanel card">
+        <div class="sidepanel-top">
+          <span class="sidechip">LIFI · TA 2027</span>
+          <span class="sidepill">Draft</span>
+        </div>
+        <b class="sidetitle">Workspace KPKP2</b>
+        <p>Perencanaan, monitoring dan pengendalian anggaran dalam satu pintu.</p>
+        <div class="side-label">3 subbagian · 9 SSK</div>
+      </div>
+
+      <div class="eyebrow navgroup">Workspace</div>
+      <nav id="sidenav" aria-label="Navigasi samping"></nav>
+
+      <div class="sidebottom">
+        <div class="connection card">
+          <b><span class="dot"></span>Koneksi database</b>
+          <small>Mode demo · belum terhubung Google Sheets</small>
+        </div>
+        <button class="themebtn" data-action="theme">◐ &nbsp; Ubah mode terang / gelap</button>
+      </div>
+    </aside>
+
+    <main id="main" tabindex="-1">
+      <div class="ambient" aria-hidden="true">
+        <div class="ambient-layer ambient-a"><i></i><i></i></div>
+        <div class="ambient-layer ambient-b"><i></i><i></i></div>
+      </div>
+
+      <div class="workspace">
+        <section class="page active" id="home">
+          <div class="demo-banner"><span class="dot"></span>Mode demo · seluruh nominal adalah data simulasi, bukan data kedinasan.</div>
+
+          <div class="hero card">
+            <div class="hero-glow"></div>
+            <div class="herotop">
+              <span class="chip">LIFI · KPKP2 · TA 2027</span>
+              <span class="chip draft">DEMO RKA</span>
+            </div>
+            <h1>Living <span>Fiscal</span></h1>
+            <p>Perencanaan, pengendalian dan monitoring anggaran dalam satu workspace.</p>
+            <div class="herofoot">
+              <span>Distribusi pagu simulasi</span>
+              <b id="heropagu">Rp800.000.000</b>
+            </div>
+            <div class="bar" id="distribution" aria-label="Distribusi pagu simulasi"></div>
+            <div class="herofoot hero-meta">
+              <span>3 subbagian · 9 SSK · DBHCHT pekerjaan tambahan</span>
+              <span>Ilustrasi struktur Draft RKA</span>
+            </div>
+          </div>
+
+          <div class="metricgrid" id="metrics"></div>
+
+          <div class="chart card">
+            <div class="sectionhead">
+              <div>
+                <h2>Fisik vs Keuangan</h2>
+                <p id="periodnote">Monitoring kumulatif · TA 2027</p>
+              </div>
+              <div class="filters">
+                <select id="group" aria-label="Subbagian">
+                  <option value="all">Seluruh KPKP2</option>
+                  <option value="0">TANBUNAK</option>
+                  <option value="1">HANPAN</option>
+                  <option value="2">KELAUTAN</option>
+                  <option value="3">DBHCHT</option>
+                </select>
+                <select id="month" aria-label="Bulan"></select>
+              </div>
+            </div>
+            <div class="chartplot">
+              <svg id="chartsvg" role="img" aria-label="Grafik belum tersedia" viewBox="0 0 1000 205" preserveAspectRatio="none"></svg>
+              <div class="emptychart"><b>Target dan realisasi belum tersedia</b><p>Grafik terisi setelah RKO dan data capaian tersedia.</p></div>
+            </div>
+            <div class="legend">
+              <span><i style="background:#a8d6c6"></i>Target keuangan</span>
+              <span><i style="background:#9ebde7"></i>Realisasi keuangan</span>
+              <span><i style="background:#c9b8e4"></i>Target fisik</span>
+              <span><i style="background:#edc3a9"></i>Realisasi fisik</span>
+            </div>
+          </div>
+
+          <div class="sectionhead section-modules">
+            <div>
+              <h2>Workspace Anggaran</h2>
+              <p>Pilih modul sesuai pekerjaanmu.</p>
+            </div>
+            <span class="muted module-count">3 modul</span>
+          </div>
+          <div id="modules" class="modules"></div>
+
+          <footer>
+            <b>Biro Perekonomian · Sekretariat Daerah Provinsi Jawa Tengah</b><br>
+            Bagian KPKP2 &nbsp; · &nbsp; Living Fiscal 2027 · V0.5
+          </footer>
+        </section>
+
+        <section class="page" id="detail">
+          <div class="subpage card">
+            <button class="back" data-route="home">← Kembali ke dashboard</button>
+            <div id="detailcontent"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  
+
+  <script defer src="js/api.js?v=05"></script>
+  <script defer src="js/dashboard.js?v=05"></script>
+  <script defer src="modules/rka.js?v=05"></script>
+  <script defer src="modules/rko.js?v=05"></script>
+  <script defer src="modules/penjagaan.js?v=05"></script>
+  <script defer src="js/app.js?v=05"></script>
+</body>
+</html>

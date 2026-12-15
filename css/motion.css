@@ -1,6 +1,20 @@
-/* Decorative transform-only motion; no animation libraries or animated gradient painting. */
-.ambient{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;contain:paint}.ambient-layer{position:absolute;inset:-24px;transition:transform .35s ease-out}.ambient-layer i{position:absolute;display:block;width:min(720px,65vw);height:min(530px,55vh);background:radial-gradient(ellipse,#cbe9dfb3 0%,#d8eee54f 42%,transparent 72%);top:-70px;left:-100px;animation:ambientFloat 20s ease-in-out infinite alternate}.ambient-layer i+i{background:radial-gradient(ellipse,#e7ddf6b3 0%,#fce3d44d 44%,transparent 72%);top:35%;left:auto;right:-120px;animation-duration:26s;animation-delay:-9s}.dark .ambient-layer i{background:radial-gradient(ellipse,#345a4e88 0%,transparent 72%)}.dark .ambient-layer i+i{background:radial-gradient(ellipse,#53436e88 0%,transparent 72%)}
-@keyframes ambientFloat{from{transform:translate3d(-12px,-8px,0)}to{transform:translate3d(35px,24px,0)}}
-.hero:after{transform:translate3d(var(--x,0px),var(--y,0px),0);transition:transform .35s ease-out}.page.active{animation:reveal .22s ease-out}@keyframes reveal{from{opacity:.75}to{opacity:1}}.module,.metric{transition:transform .2s ease-out,box-shadow .2s ease-out}@media(hover:hover) and (pointer:fine){.module:hover,.metric:hover{transform:translateY(-3px);box-shadow:0 8px 18px #34455e14}}@media(hover:none){.module:hover,.metric:hover{transform:none}.ambient-layer i{width:80vw;height:35vh;animation-duration:32s}}
-.motion-paused .ambient-layer i{animation-play-state:paused}.motion-paused .ambient-layer,.motion-paused .hero:after{transition:none}.motion-paused .page.active{animation:none}
-@media(prefers-reduced-motion:reduce){.ambient-layer i,.page.active{animation:none!important}.ambient-layer,.hero:after,.module:hover,.metric:hover{transform:none!important;transition:none!important}.module,.metric{transition:none!important}}
+body{transition:background-color .25s,color .25s}
+.topnav button,.nav,.themebtn,.iconbtn,.card,.module,.open,.clock,.groupcard,.sidepanel,.connection{transition:background-color .2s,color .2s,border-color .2s,transform .2s,box-shadow .2s,filter .2s}
+.page.active{animation:fadeIn .22s ease both}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.ambient{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.ambient-layer{position:absolute;inset:-6%;transition:transform .34s ease-out}
+.ambient-layer i{position:absolute;display:block;border-radius:50%}
+.ambient-a i:nth-child(1){width:280px;height:280px;left:-70px;top:48px;background:radial-gradient(circle,rgba(169,215,199,.58) 0%,rgba(169,215,199,0) 72%);animation:floatA 28s ease-in-out infinite alternate}
+.ambient-a i:nth-child(2){width:320px;height:320px;right:-90px;top:30px;background:radial-gradient(circle,rgba(204,184,232,.42) 0%,rgba(204,184,232,0) 70%);animation:floatB 31s ease-in-out infinite alternate}
+.ambient-b i:nth-child(1){width:300px;height:300px;right:8%;bottom:-110px;background:radial-gradient(circle,rgba(239,196,170,.36) 0%,rgba(239,196,170,0) 72%);animation:floatC 24s ease-in-out infinite alternate}
+.ambient-b i:nth-child(2){width:240px;height:240px;left:28%;bottom:8%;background:radial-gradient(circle,rgba(158,191,232,.22) 0%,rgba(158,191,232,0) 72%);animation:floatD 26s ease-in-out infinite alternate}
+@keyframes floatA{from{transform:translate3d(0,0,0)}to{transform:translate3d(28px,-16px,0)}}
+@keyframes floatB{from{transform:translate3d(0,0,0)}to{transform:translate3d(-30px,14px,0)}}
+@keyframes floatC{from{transform:translate3d(0,0,0)}to{transform:translate3d(-18px,-22px,0)}}
+@keyframes floatD{from{transform:translate3d(0,0,0)}to{transform:translate3d(14px,-18px,0)}}
+.module:hover .open{transform:translateY(-1px)}
+.motion-paused .ambient-layer i{animation-play-state:paused}.motion-paused .ambient-layer{transition:none}.motion-paused .hero:after{transition:none}
+@media(prefers-reduced-motion:reduce){.ambient-layer i,.page.active{animation:none!important}.ambient-layer,.hero:after,.module:hover,.metric:hover{transform:none!important;transition:none!important}.module,.metric,.card,.topnav button,.nav,.themebtn,.iconbtn,.clock,.groupcard{transition:none!important}}
+
+
