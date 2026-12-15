@@ -5,7 +5,7 @@ const months=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus'
 const fmt=n=>n.toLocaleString('id-ID');
 const modules=[
   {id:'rka',title:'RKA',subtitle:'Rencana Kerja dan Anggaran',status:'Rincian, import Excel dan riwayat versi',color:'mint',desc:'Master pagu, rincian belanja, versi dan penetapan anggaran.'},
-  {id:'rko',title:'RKO',subtitle:'Rencana Kegiatan Operasional',status:'Target 2027 belum disusun',color:'lav',desc:'Alokasi volume dan nominal per rekening Januari–Desember.'},
+  {id:'rko',title:'RKO',subtitle:'Rencana Kegiatan Operasional',status:'Alokasi bulanan dan riwayat target',color:'lav',desc:'Alokasi volume dan nominal per rekening Januari–Desember.'},
   {id:'guard',title:'Buku Penjagaan',subtitle:'Pengendalian penggunaan anggaran',status:'Matriks Januari–Desember',color:'peach',desc:'Matriks bulanan, input transaksi dan rincian SPJ.'}
 ];
 const navs=[{id:'home',title:'Beranda'},...modules];

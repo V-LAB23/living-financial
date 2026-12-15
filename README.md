@@ -1,20 +1,16 @@
-# LIFI V0.7 — RKA Workspace
+# LIFI V0.8 — RKO Planner + RKA Audit #1
 
-Update Phase 3A–3H for the existing `living-financial` GitHub Pages repository. Desktop-first. Dashboard and the existing RKO/Buku Penjagaan placeholders are retained.
+## Installation
+1. Back up the Google spreadsheet. Keep Code.gs and MasterData.gs.
+2. Replace CoreEngine.gs with LIFI_Phase4_CoreEngine_V13.txt. Save and run verifyRkoWorkspace. Do not rerun setup/import.
+3. Update the existing web app deployment: Manage deployments > Edit > New version. Keep the /exec URL. Confirm version 1.3-public.
+4. Upload the contents of this ZIP to the existing GitHub repository root. config.js already contains the existing endpoint. Refresh with Ctrl+F5.
 
-## Install in order
-1. Back up the LIFI spreadsheet; keep it private. Public web API has no authentication and any visitor may read/change published data. Only use authorized public data; test writes on a separate test deployment/copy.
-2. In the existing bound Apps Script project, replace **only** CoreEngine.gs with LIFI_CoreEngine_Public_V12.txt. Retain Code.gs and MasterData.gs.
-3. Save and run `verifyRkaWorkspace`. Expected initial result: rows 117, shs 68, versions 1, active RKA-2027-DRAFT-001, total 1247935000, comparisonSelf unchanged 117, ok true. No setup/import or test writes needed.
-4. Deploy > Manage deployments > edit the existing Web app > Version: New version > Deploy. Keep the existing /exec URL. Check its GET health response shows `1.2-public` and PUBLIC_READ_WRITE if public access was already enabled.
-5. Upload all files/folders in this ZIP to the repository root, commit. js/config.js already contains the previously supplied /exec URL; change only if the URL differs. Do not upload the Apps Script TXT or original RKA Excel to GitHub. Force refresh after deployment.
-6. Open RKA. Confirm the 4 work areas and 117 details; test import with the original workbook and close preview without saving. Do not activate a trial version in the production database.
+## RKO workflow
+Select unit and expand SSK/account. Enter Jan–Dec values directly in yellow cells. Rp mode uses nominal rupiah; Vol mode multiplies input by the active RKA unit price. Switching modes clears that line's allocations after confirmation. Save draft creates a new full snapshot; the previous active RKO stays active. Activate only once every line is fully allocated within its own budget (and volume if Vol mode). Activation affects LIFI and formula views; it is NOT formal legal approval. Old RKO remains in the database when RKA changes, but no target is carried forward automatically. Older versions attached to the current RKA can be viewed; older-parent versions remain in DB_RKO/DB_VERSI.
 
-## RKA
-- Filter unit, search text/code, fold SSK and account groups, browse SHS, add/edit/remove details in a local draft. All changes become a complete version of all units, not an overwrite of active data. Manual detail IDs are retained for subsequent manual versions.
-- Import native .xlsx only, using the specific seven-column `cetak_rkpd_renja.xlsx` export layout and KPKP2 subactivity. Files are parsed locally in the browser, without CDN. Reject unknown SSK, duplicate code, incorrect subtotal, mismatched row amounts and formulas in required numeric fields. Source year/status must be checked by the user. Other formats need mapping; no .xls/PDF support. Source codes can be renumbered by external systems; review additions/removals before activation.
-- Compare changes, save inactive version, compare again against current active version, then type version ID to activate. Existing transaction mapping/pagu conflicts and changes to referenced descriptions/units are blocked. Existing RKO rows are preserved but active RKO is cleared for review on RKA activation. Activation is an app state change, not an official government approval.
-- Public mode has no verified user attribution; all changes are logged as PUBLIK_ANONIM. Confirmation is not authentication. `disablePublicAccess` in Apps Script is the emergency stop.
+## RKA audit
+Over-budget delta displayed red on KPI and increased unit/SSK/account amounts. Light-only interface; prior theme preference cleared. Denser RKA rows and sticky table header.
 
-## Test limitations
-Local Chromium test used actual source data in an in-memory mock API, not live GAS. Original workbook parsed 117 details, total 1247935000, identical to baseline. Local edit preview changed exactly one row. Backend unit tests simulated reads, version sequence, comparisons, stale rejection and stage dispatch; live staging/activation and rollback have not been exercised. No production data written by tests.
+## Important
+Public unauthenticated read/write mode continues as requested. Anyone can modify allowed records while public access is enabled. Use a copy for mutation tests and do not expose data unless publication is authorized. disablePublicAccess() shuts off the API. No sample RKO values are shipped. Physical indicators and transactions remain separate, not derived from finance. Actual Google Apps Script deployment and spreadsheet formulas have not been tested against the live database.
