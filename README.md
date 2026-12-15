@@ -1,10 +1,10 @@
-# LIFI V0.5 — Desktop Edition
+# LIFI V0.6.1 Public
 
-Upload isi ZIP ke root repository `V-LAB23/living-financial`, commit ke main. Tidak perlu membuat repository baru atau mengatur ulang Pages.
+Desktop V0.5 baseline, no login or role.
+1. Install backend LIFI_CoreEngine_Public_V11.txt as CoreEngine.gs, retaining Code.gs and MasterData.gs. Back up spreadsheet first.
+2. Run setupCoreEngine; confirm ok:true. Publish only data approved for public use. Run enablePublicAccess in Apps Script editor to enable anonymous reads and writes. disablePublicAccess turns off both.
+3. Deploy as web app (execute as owner; Anyone), copy /exec URL.
+4. Edit js/config.js and insert URL in quotes, upload all extracted files to root of existing GitHub repository.
+5. Test in private browser window. No OTP, password, session.
 
-- Desktop-first, target Full HD dan laptop 1366 × 768. Sidebar tetap, area kerja scroll sendiri.
-- Maskot dompet V0.4 dipertahankan, ukuran logo adaptif, tanpa kotak latar.
-- Palet pastel, dark mode, grafik kosong ketika target belum tersedia.
-- Parallax CSS + event pointer ringan, berhenti saat modul dibuka atau tab tersembunyi.
-- Navigasi khusus HP dihapus. Di bawah 980 px tidak dioptimalkan.
-- Data simulasi saja. Modul, spreadsheet, gateway, autentikasi belum aktif.
+WARNING: anyone with the endpoint can call snapshot, stageRka, compareRka and activateRka without authentication. Logs identify anonymous actors only. Keep spreadsheet private, test on a copy before real data, do not publish personal or unapproved draft data. Validations and logs are not access control. RKA import UI and RKO/transaction input UI are future phases. No public raw sheet access. No credentials or actual budget data embedded in frontend.

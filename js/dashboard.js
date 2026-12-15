@@ -9,61 +9,18 @@ const modules=[
   {id:'guard',title:'Buku Penjagaan',subtitle:'Pengendalian penggunaan anggaran',status:'Matriks Januari–Desember',color:'peach',desc:'Matriks bulanan, input transaksi dan rincian SPJ.'}
 ];
 const navs=[{id:'home',title:'Beranda'},...modules];
-let groups=[];
-
+let groups=[],snapshot=null;
+const unitColors={TANBUNAK:'#a8d6c6',HANPAN:'#c9b8e4',KELAUTAN:'#9ebde7',DBHCHT:'#edc3a9'};
 function setupDashboard(){
-  groups=LIFI_API.groups();
-  const month=document.getElementById('month');
-  month.innerHTML=months.map((m,i)=>`<option value="${i}">${m} 2027</option>`).join('');
-  const now=new Date();
-  const y=+new Intl.DateTimeFormat('en',{year:'numeric',timeZone:'Asia/Jakarta'}).format(now);
-  month.value=y<2027?0:y>2027?11:+new Intl.DateTimeFormat('en',{month:'numeric',timeZone:'Asia/Jakarta'}).format(now)-1;
-  document.getElementById('group').addEventListener('change',update);
-  month.addEventListener('change',update);
-  document.getElementById('modules').innerHTML=modules.map(a=>`
-    <article class="module card" data-route="${a.id}">
-      <div class="modhead">
-        <div class="glyph ${a.color}">${icon(a.id)}</div>
-        <div><h3>${a.title}</h3><p>${a.subtitle}</p></div>
-      </div>
-      <div class="modstatus">${a.status}</div>
-      <button class="open ${a.color}" data-route="${a.id}">Buka modul ↗</button>
-    </article>`).join('');
-  update();
+  const month=document.getElementById('month');month.innerHTML=months.map((m,i)=>`<option value="${i}">${m} 2027</option>`).join('');
+  const now=new Date(),y=+new Intl.DateTimeFormat('en',{year:'numeric',timeZone:'Asia/Jakarta'}).format(now);month.value=y<2027?0:y>2027?11:+new Intl.DateTimeFormat('en',{month:'numeric',timeZone:'Asia/Jakarta'}).format(now)-1;
+  document.getElementById('group').addEventListener('change',update);month.addEventListener('change',update);
+  document.getElementById('modules').innerHTML=modules.map(a=>`<article class="module card" data-route="${a.id}"><div class="modhead"><div class="glyph ${a.color}">${icon(a.id)}</div><div><h3>${a.title}</h3><p>${a.subtitle}</p></div></div><div class="modstatus">${a.status}</div><button class="open ${a.color}" data-route="${a.id}">Buka modul ↗</button></article>`).join('');setSnapshot(null);
 }
-
-function update(){
-  const g=document.getElementById('group').value;
-  const m=+document.getElementById('month').value;
-  const p=g==='all'?groups.reduce((s,a)=>s+a[1],0):groups[+g][1];
-  document.getElementById('heropagu').textContent='Rp'+fmt(p);
-  const selected=g==='all'?groups:[groups[+g]];
-  document.getElementById('distribution').innerHTML=selected.map(a=>{
-    const total=selected.reduce((s,b)=>s+b[1],0)||1;
-    const pct=((a[1]/total)*100).toFixed(1).replace('.',',');
-    return `<i style="flex:${a[1]};background:${a[2]}" title="${a[0]}: Rp${fmt(a[1])} (${pct}%)"></i>`;
-  }).join('');
-  document.getElementById('periodnote').textContent=`Kumulatif s.d. ${months[m]} 2027 · ${g==='all'?'Seluruh KPKP2':groups[+g][0]}`;
-  const cards=[
-    ['wallet','Pagu simulasi',fmt(p),'Rp · bukan pagu resmi','mint'],
-    ['target','Target keuangan','—','RKO belum disusun','lav'],
-    ['chart','Realisasi keuangan','—','Belum ada data','blue'],
-    ['activity','Capaian fisik','—','Belum ada data','peach']
-  ];
-  document.getElementById('metrics').innerHTML=cards.map(a=>`<div class="metric card"><div class="glyph ${a[4]}">${icon(a[0])}</div><div><small>${a[1]}</small><strong>${a[2]}</strong><em>${a[3]}</em></div></div>`).join('');
-  drawChart(m);
-}
-
-function drawChart(m=+document.getElementById('month').value){
-  const svg=document.getElementById('chartsvg');
-  const rect=svg.getBoundingClientRect();
-  if(!rect.width||!rect.height)return;
-  const w=Math.round(rect.width),h=Math.round(rect.height),small=w<560,left=small?38:54,right=w-16,span=right-left,top=14,bottom=h-34,font=small?11:14;
-  svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
-  svg.setAttribute('preserveAspectRatio','xMidYMid meet');
-  svg.innerHTML=[0,25,50,75,100].map(v=>{
-    const y=bottom-v*(bottom-top)/100;
-    return `<line x1="${left}" y1="${y}" x2="${right}" y2="${y}" stroke="var(--line)" stroke-dasharray="3 4"/><text x="${left-8}" y="${y+4}" text-anchor="end" font-size="${font}" fill="var(--muted)">${v}%</text>`;
-  }).join('')+months.map((s,i)=>`<text x="${left+(i+.5)*span/12}" y="${h-9}" text-anchor="middle" font-size="${font}" fill="var(--muted)" font-weight="${m===i?'700':'400'}">${small?s.slice(0,3):s.slice(0,3)}</text>`).join('');
-}
+function setSnapshot(x){snapshot=x;groups=x?x.units.map(u=>[u.id,u.pagu,unitColors[u.id]||'#a8d6c6']):[];const g=document.getElementById('group'),prev=g.value;g.replaceChildren();if(groups.length!==1)g.add(new Option(groups.length?'Seluruh KPKP2':'Data belum tersedia','all'));groups.forEach((u,i)=>g.add(new Option(u[0],String(i))));if([...g.options].some(o=>o.value===prev))g.value=prev;g.disabled=!x;document.getElementById('month').disabled=!x;update();}
+function selected(){const g=document.getElementById('group').value;return !snapshot?[]:g==='all'?snapshot.units:snapshot.units[+g]?[snapshot.units[+g]]:[];}
+function combined(us,key){if(!us.length||us.some(u=>!Array.isArray(u[key])))return null;return Array.from({length:12},(_,i)=>us.reduce((s,u)=>s+u[key][i],0));}
+function cumul(a,m){return a?a.slice(0,m+1).reduce((s,n)=>s+n,0):null;}
+function update(){const us=selected(),m=+document.getElementById('month').value,p=us.length?us.reduce((s,u)=>s+u.pagu,0):null,t=combined(us,'target'),a=combined(us,'actual'),f=combined(us,'physicalActual');document.getElementById('heropagu').textContent=p===null?'—':'Rp'+fmt(p);document.getElementById('distribution').replaceChildren(...us.map(u=>{const e=document.createElement('i');e.style.flex=String(u.pagu);e.style.background=unitColors[u.id]||'#a8d6c6';e.title=`${u.id}: Rp${fmt(u.pagu)} (${p?(u.pagu/p*100).toFixed(1):0}%)`;return e;}));document.getElementById('periodnote').textContent=`Kumulatif s.d. ${months[m]} 2027 · ${us.length===1?us[0].id:us.length?'Seluruh KPKP2':'Data belum tersedia'}`;const cards=[['wallet','Pagu anggaran',p===null?'—':fmt(p),snapshot?'Rp · '+snapshot.status:'Menunggu koneksi','mint'],['target','Target keuangan',t?fmt(cumul(t,m)):'—',t?'Rp · kumulatif':'RKO belum tersedia','lav'],['chart','Realisasi keuangan',a?fmt(cumul(a,m)):'—',a?'Rp · kumulatif':'Kebijakan/data belum tersedia','blue'],['activity','Capaian fisik','—','Metode indikator belum ditetapkan','peach']];document.getElementById('metrics').innerHTML=cards.map(a=>`<div class="metric card"><div class="glyph ${a[4]}">${icon(a[0])}</div><div><small>${a[1]}</small><strong>${a[2]}</strong><em>${a[3]}</em></div></div>`).join('');document.querySelector('.emptychart').hidden=!!(p&&(t||a));drawChart(m);}
+function drawChart(m=+document.getElementById('month').value){const svg=document.getElementById('chartsvg'),rect=svg.getBoundingClientRect();if(!rect.width||!rect.height)return;const w=Math.round(rect.width),h=Math.round(rect.height),left=54,right=w-16,span=right-left,top=14,bottom=h-34,font=14,us=selected(),p=us.reduce((s,u)=>s+u.pagu,0),ts=combined(us,'target'),as=combined(us,'actual'),series=[[ts,'#65a98f'],[as,'#7299cf']].filter(([a])=>a&&p>0),max=Math.max(100,...series.map(([a])=>Math.ceil(cumul(a,11)/p*100/25)*25)),py=v=>bottom-v/max*(bottom-top),px=i=>left+(i+.5)*span/12;svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.setAttribute('preserveAspectRatio','xMidYMid meet');svg.innerHTML=[0,1,2,3,4].map(i=>{const v=max*i/4,y=py(v);return `<line x1="${left}" y1="${y}" x2="${right}" y2="${y}" stroke="var(--line)" stroke-dasharray="3 4"/><text x="${left-8}" y="${y+4}" text-anchor="end" font-size="${font}" fill="var(--muted)">${Math.round(v)}%</text>`;}).join('')+months.map((s,i)=>`<text x="${px(i)}" y="${h-9}" text-anchor="middle" font-size="${font}" fill="var(--muted)" font-weight="${m===i?'700':'400'}">${s.slice(0,3)}</text>`).join('')+series.map(([a,c],j)=>`<polyline fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${a.slice(0,m+1).map((_,i)=>`${px(i)},${py(cumul(a,i)/p*100)}`).join(' ')}"/>`+a.slice(0,m+1).map((_,i)=>`<circle cx="${px(i)}" cy="${py(cumul(a,i)/p*100)}" r="3" fill="${c}"/>`).join('')).join('');svg.setAttribute('aria-label',series.length?'Grafik target/realisasi keuangan kumulatif':'Grafik belum tersedia');}
 new ResizeObserver(()=>drawChart()).observe(document.getElementById('chartsvg'));
