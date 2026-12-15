@@ -3,3 +3,6 @@
 .rko-table td[data-smonth],.rko-table td[data-total],.rko-table td[data-remain],.rko-table td[data-recap]{overflow-wrap:anywhere}.rko-cell:disabled{opacity:.8;cursor:default}.rko-cell.invalid{color:#bf2929}.rka-tablewrap{max-height:min(60vh,670px)}
 
 .rko-ssk td:first-child,.rko-account td:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:275px}.rko-summary-label{font-size:13px}.rko-ssk td,.rko-account td{padding-block:8px}.rko-mode{appearance:auto;padding:3px 2px}.rko-table td:first-child{background:inherit}.rko-table td:first-child b{overflow-wrap:anywhere}#rkoWorkspace .rka-banner{margin:10px 0 8px}#rkoWorkspace .rka-kpis{margin:8px 0}#rkoWorkspace .rka-units{margin:10px 0}#rkoWorkspace .rka-toolbar{margin:9px 0 6px}#rkoWorkspace .rka-top{align-items:center}
+
+/* V0.9: readable financial cells, scroll instead of wrapping. */
+.rko-table{min-width:2050px}.rko-col-name{width:250px}.rko-col-money{width:140px}.rko-col-month{width:120px}.rko-table td:not(:first-child),.rko-table td[data-smonth],.rko-table td[data-total],.rko-table td[data-remain],.rko-table td[data-recap]{white-space:nowrap;overflow-wrap:normal;font-variant-numeric:tabular-nums}.rko-cell{font-size:13px}.rko-cell:focus{font-size:13px}.rko-table td:has(.rko-cell.invalid){background:#ffe4e4}.rko-tablewrap{scroll-padding-left:250px}
