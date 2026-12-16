@@ -1,4 +1,5 @@
 const paths={home:'<path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-7h6v7"/>',rka:'<path d="m12 3 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/>',rko:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 4h2m4 0h2m-8 3h2"/>',guard:'<path d="M12 5c-3-2-7-2-10-1v15c3-1 7-1 10 1 3-2 7-2 10-1V4c-3-1-7-1-10 1v15"/>',wallet:'<rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 8h18m-5 5h5"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',chart:'<path d="M3 3v18h18M7 16l5-6 4 3 5-7"/>',activity:'<path d="M2 12h5l3-7 4 14 3-7h5"/>'};
+paths.pok='<path d="M3 3v18h18M7 16v-4m5 4V7m5 9v-6"/>';
 const icon=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${paths[k]}</svg>`;
 
 const months=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
@@ -8,6 +9,7 @@ const modules=[
   {id:'rko',title:'RKO',subtitle:'Rencana Kegiatan Operasional',status:'Alokasi bulanan dan riwayat target',color:'lav',desc:'Alokasi volume dan nominal per rekening Januari–Desember.'},
   {id:'guard',title:'Buku Penjagaan',subtitle:'Pengendalian penggunaan anggaran',status:'Matriks Januari–Desember',color:'peach',desc:'Matriks bulanan, input transaksi dan rincian SPJ.'}
 ];
+modules.push({id:'pok',title:'POK',subtitle:'Fisik dan Keuangan',status:'Laporan bulanan dan deviasi',color:'blue',desc:'Monitoring target dan realisasi fisik serta keuangan.'});
 const navs=[{id:'home',title:'Beranda'},...modules];
 let groups=[],snapshot=null;
 const unitColors={TANBUNAK:'#a8d6c6',HANPAN:'#c9b8e4',KELAUTAN:'#9ebde7',DBHCHT:'#edc3a9'};

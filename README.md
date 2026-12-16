@@ -54,3 +54,21 @@ This package keeps the existing GitHub frontend, public gateway, light theme, 21
 
 ## Security note
 Current public read/write design is retained per project baseline. Anyone who knows the endpoint may be able to change data; do not use for official financial transactions or private data until authorization and access policy are verified. Backup database first.
+
+## V1.2 RC1 — Feature Expansion 01: POK
+Baseline: V1.1 RC3 + Core Engine V1.7. Update frontend to V1.2 RC1 and replace only CoreEngine.gs with LIFI_POK_CoreEngine_V18.txt. Do not rerun setup/import or activate realization policy. Backup spreadsheet first. Run verifyPokWorkspace in editor; expected core=1.8-public, module=POK, tabs=21, ssk=10 if all 9 SSK + DBHCHT are present, ok=true. Actual counts depend on active RKA. Redeploy previous GAS deployment with New version; retain /exec and js/config.js gateway. Extract ZIP and overwrite files in GitHub, commit, refresh Ctrl+F5.
+
+### POK functions
+- Cumulative January through selected month: RKA pagu per SSK, active RKO (or latest draft), final SPJ included in realization (preview while global policy is not approved). Missing RKO remains blank. Target physical is RKO target/pagu, not independent physical measurement. Physical actual defaults to effective finance/pagu, capped at 100%, rounded to 2 decimals; operator corrects against actual activity progress. Total physical is pagu-weighted.
+- Edit finance (integer rupiah) and physical (0–100%, up to 2 decimals, comma separator); Enter commits locally and navigates downward, totals recompute. Manual overrides isolated from source data. Reset per row or visible filter; Save draft POK required to persist. History stores full immutable monthly snapshots in DB_LOG, scoped to active RKA version and month. Live report always uses current source data with saved overrides; archive freezes numbers at save. History UI shows latest 50 revisions of the selected month/active RKA. Historical RKA-version reports remain in DB_LOG but are not selectable in current UI. Public access remains anonymous; audit records anonymous actor and timestamp, not person identity. Source values and overrides appear in snapshot; no extra sheet is created.
+- Copy table and XLSX export (numeric cells, percentage formatting). Excel includes grouped Target/Realisasi headers, deviasi fisik and keuangan. Extra deviasi keuangan column is intentionally added after existing TU format. No dashboard chart change except new POK module card/navigation.
+- Explicit save uses server-side lock and revision check. If conflict, refresh after deciding how to preserve local changes. No automatic overwrite of edits in another session. Unsaved corrections are local and guarded by confirmation; not auto-saved. Global realization policy is never changed. Do not present preview as official financial realization.
+
+### Incremental acceptance test (no need to retest all prior workspaces)
+1. POK menu and card; select a month and unit, check data source totals per SSK.
+2. Edit financial and physical values, Enter, inspect totals, Manual marker and deviation. Reset a row. Save draft and reload, verify manual values persist; open history and confirm snapshot remains immutable after source changes.
+3. Export XLSX, verify nominal and percent cells and total. Reset test overrides and save after testing (use test data/backup).
+4. Smoke test navigate back to Dashboard and RKO/Buku Penjagaan; values unchanged by POK edits.
+
+### Tests performed
+Node syntax for all JS and GAS; mocked backend tests for cumulative source, override persistence, archived snapshot, validation, stale revision rejection, reset, month isolation; frontend pure calculation/filter/parser tests; XLSX generated and read by openpyxl, verified numeric money and percentage. Browser e2e attempt blocked by environment (ERR_BLOCKED_BY_ADMINISTRATOR on localhost). Real GAS, browser event behavior, clipboard, and actual Sheets persistence not yet verified. Original module files unchanged byte-for-byte.
