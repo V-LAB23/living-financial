@@ -72,3 +72,7 @@ Baseline: V1.1 RC3 + Core Engine V1.7. Update frontend to V1.2 RC1 and replace o
 
 ### Tests performed
 Node syntax for all JS and GAS; mocked backend tests for cumulative source, override persistence, archived snapshot, validation, stale revision rejection, reset, month isolation; frontend pure calculation/filter/parser tests; XLSX generated and read by openpyxl, verified numeric money and percentage. Browser e2e attempt blocked by environment (ERR_BLOCKED_BY_ADMINISTRATOR on localhost). Real GAS, browser event behavior, clipboard, and actual Sheets persistence not yet verified. Original module files unchanged byte-for-byte.
+
+
+## POK V1.2 RC2 — filter Subbagian
+Frontend only. Core Engine V1.8 remains unchanged. Default TANBUNAK; cards for each available unit, sorted by TANBUNAK, HANPAN, KELAUTAN, DBHCHT, then SSK number. Recap includes DBHCHT as separate group, retains all-unit total. Export uses selected rows only. Existing overrides, drafts, archive, and original modules retained. Upload index.html, css/pok.css, modules/pok.js only, or extract full ZIP. Preview is offline simulation, never connects to GAS.
