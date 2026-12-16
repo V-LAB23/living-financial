@@ -7,17 +7,17 @@
   <meta name="theme-color" content="#F4F6FA">
   <meta name="description" content="LIFI Living Fiscal – workspace pengelolaan anggaran.">
   <title>LIFI · Living Fiscal</title>
-  <link rel="icon" type="image/png" href="assets/favicon.png?v=112">
+  <link rel="icon" type="image/png" href="assets/favicon.png?v=113">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/tokens.css?v=112">
-  <link rel="stylesheet" href="css/components.css?v=112">
-  <link rel="stylesheet" href="css/layout.css?v=112">
-  <link rel="stylesheet" href="css/motion.css?v=112">
-<link rel="stylesheet" href="css/rka.css?v=112">
-<link rel="stylesheet" href="css/rko.css?v=112">
-<link rel="stylesheet" href="css/penjagaan.css?v=112">
+  <link rel="stylesheet" href="css/tokens.css?v=113">
+  <link rel="stylesheet" href="css/components.css?v=113">
+  <link rel="stylesheet" href="css/layout.css?v=113">
+  <link rel="stylesheet" href="css/motion.css?v=113">
+<link rel="stylesheet" href="css/rka.css?v=113">
+<link rel="stylesheet" href="css/rko.css?v=113">
+<link rel="stylesheet" href="css/penjagaan.css?v=113">
 </head>
 <body>
   <a class="skip" href="#main">Lewati ke konten</a>
@@ -54,13 +54,6 @@
       <div class="eyebrow navgroup">Workspace</div>
       <nav id="sidenav" aria-label="Navigasi samping"></nav>
 
-      <div class="sidebottom">
-        <div class="connection card">
-          <b><span class="dot"></span>Koneksi database</b>
-          <small id="connText">Belum terhubung</small><button id="refreshData" class="themebtn" type="button">Sinkronkan data</button>
-        </div>
-        
-      </div>
     </aside>
 
     <main id="main" tabindex="-1">
@@ -75,12 +68,20 @@
 
           <div class="hero card">
             <div class="hero-glow"></div>
-            <div class="herotop">
-              <span class="chip">LIFI · KPKP2 · TA 2027</span>
-              <span class="chip draft" id="heroStatus">MENUNGGU DATA</span>
+            <div class="hero-heading">
+              <div class="hero-copy">
+                <span class="chip">LIFI · KPKP2 · TA 2027</span>
+                <h1>Living <span>Fiscal</span></h1>
+                <p>Workspace anggaran Bagian KPKP2</p>
+              </div>
+              <div class="hero-actions">
+                <span class="chip draft" id="heroStatus">MENUNGGU DATA</span>
+                <button id="refreshData" class="hero-sync" type="button" aria-busy="false">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9a7 7 0 0 1 11.8-3L20 9M4 15l2.7 3a7 7 0 0 0 11.8-3"/></svg>
+                  <span id="syncLabel">Sinkronkan Data</span>
+                </button>
+              </div>
             </div>
-            <h1>Living <span>Fiscal</span></h1>
-            <p>Perencanaan, pengendalian dan monitoring anggaran dalam satu workspace.</p>
             <div class="herofoot">
               <span>Distribusi pagu anggaran</span>
               <b id="heropagu">—</b>
@@ -88,8 +89,9 @@
             <div class="bar" id="distribution" aria-label="Distribusi pagu anggaran"></div>
             <div class="herofoot hero-meta">
               <span>3 subbagian · 9 SSK · DBHCHT pekerjaan tambahan</span>
-              <span><span id="versionText">Versi belum tersedia</span></span>
+              <span class="hero-connection" data-state="idle"><i aria-hidden="true"></i><span id="connText" role="status" aria-live="polite">Belum terhubung</span></span>
             </div>
+            <div class="hero-version" id="versionText">Versi belum tersedia</div>
           </div>
 
           <div class="metricgrid" id="metrics"></div>
@@ -132,8 +134,9 @@
           <div id="modules" class="modules"></div>
 
           <footer>
-            <b>Biro Perekonomian · Sekretariat Daerah Provinsi Jawa Tengah</b><br>
-            Bagian KPKP2 &nbsp; · &nbsp; Living Fiscal 2027 · V1.1 Final Release RC1
+            <b>Biro Perekonomian Sekretariat Daerah Provinsi Jawa Tengah</b><br>
+            Bagian KPKP2<br>
+            dibuat oleh : Sandhika BL
           </footer>
         </section>
 
@@ -150,13 +153,13 @@
   
 
   
-  <script defer src="js/config.js?v=112"></script>
-  <script defer src="js/api.js?v=112"></script>
-  <script defer src="js/dashboard.js?v=112"></script>
-  <script defer src="modules/xlsx.js?v=112"></script>
-  <script defer src="modules/rka.js?v=112"></script>
-  <script defer src="modules/rko.js?v=112"></script>
-  <script defer src="modules/penjagaan.js?v=112"></script>
-  <script defer src="js/app.js?v=112"></script>
+  <script defer src="js/config.js?v=113"></script>
+  <script defer src="js/api.js?v=113"></script>
+  <script defer src="js/dashboard.js?v=113"></script>
+  <script defer src="modules/xlsx.js?v=113"></script>
+  <script defer src="modules/rka.js?v=113"></script>
+  <script defer src="modules/rko.js?v=113"></script>
+  <script defer src="modules/penjagaan.js?v=113"></script>
+  <script defer src="js/app.js?v=113"></script>
 </body>
 </html>

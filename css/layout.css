@@ -13,3 +13,20 @@ aside{min-height:0;display:flex;flex-direction:column;gap:6px;overflow-y:auto;pa
 @media(max-width:979px){body{overflow:auto;min-width:980px}.shell{min-height:0}}
 @media(max-height:820px){.hero{padding:10px 20px 8px}.hero h1{font-size:32px;margin:3px 0 1px}.herofoot{margin-top:5px}.hero-meta{margin-top:3px}.metric{min-height:78px;padding:9px 12px}.metricgrid{margin:8px 0}.chart{padding:10px 18px 8px;margin-bottom:8px}.chartplot svg{height:130px}.chartplot{margin-top:3px}.legend{font-size:11px}.sectionhead h2{font-size:20px}.module{min-height:125px;padding:10px 13px}.modstatus{margin-top:6px;padding:5px 0}.open{min-height:38px;padding:7px 10px}.modules{margin-top:6px}.demo-banner{margin-bottom:4px}main{padding-top:9px}}
 @media(max-height:760px){aside{padding-top:12px}.sidepanel p{display:none}.sidepanel{padding:12px}.sidepanel-top{margin-bottom:7px}.side-label{margin-top:6px}.sidebottom{gap:8px}.connection{padding:11px}.nav{min-height:44px;padding:10px 12px}}
+
+/* RC3: only the home hero and footer. Keep chart, metrics, modules and scroll from RC2. */
+.hero-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:18px}
+.hero-copy{min-width:0}.hero-copy .chip{display:inline-block}
+.hero-actions{display:flex;align-items:center;gap:12px;flex:none;padding-top:2px}
+.hero-sync{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;min-height:42px;border-radius:11px;background:var(--teal);color:#fff;font-weight:700;font-size:14px;box-shadow:0 6px 14px #255f5525;white-space:nowrap;transition:background .2s,box-shadow .2s}
+.hero-sync:hover:not(:disabled){background:#1b4e45;box-shadow:0 8px 18px #255f5535}
+.hero-sync:disabled{opacity:.76;cursor:wait}.hero-sync svg{width:17px;height:17px;flex:none}
+.hero-sync[aria-busy=true] svg{animation:hero-sync-spin .9s linear infinite}
+@keyframes hero-sync-spin{to{transform:rotate(360deg)}}
+.hero-connection{display:inline-flex;align-items:baseline;justify-content:flex-end;text-align:right;gap:6px;font-size:12px;font-weight:700;color:var(--muted);min-width:0;overflow-wrap:anywhere}
+.hero-connection i{display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;flex:none;align-self:center}
+.hero-connection[data-state=connected]{color:var(--teal)}.hero-connection[data-state=busy]{color:#94663a}.hero-connection[data-state=error]{color:#b4232a}
+.hero-version{text-align:right;font-size:11px;color:var(--muted);margin-top:1px;overflow-wrap:anywhere}
+#home footer{line-height:1.5}
+@media(max-width:1180px){.hero-actions{flex-direction:column;align-items:flex-end;gap:6px}.hero-meta{flex-wrap:wrap}.hero-connection{justify-content:flex-start;text-align:left}.hero-version{text-align:left}}
+@media(prefers-reduced-motion:reduce){.hero-sync[aria-busy=true] svg{animation:none}}

@@ -1,3 +1,15 @@
+# LIFI V1.1 RC3 — Header Dashboard & Footer
+
+Update frontend saja; Core Engine V1.7 tetap. Baseline: ZIP V1.1 RC2, bukan preview One Screen. Tidak ada perubahan skema database, API, kalkulasi, modul RKA/RKO/Buku Penjagaan, ukuran grafik, kartu statistik, kartu modul, atau parallax. Scroll tetap diperbolehkan.
+
+Perubahan: hero ringkas, tombol Sinkronkan Data dengan loading di kanan atas, status koneksi dan waktu snapshot di hero, panel koneksi sidebar dihapus, footer tiga baris sesuai instruksi. Nomor versi RKA tetap ditampilkan pada hero. Cache busting aset v=113.
+
+Pemasangan: ekstrak ZIP ke repository lama dan timpa file frontend. Pertahankan js/config.js jika URL gateway pernah diganti manual. Commit `Update LIFI V1.1 RC3 - Dashboard header and footer`. Setelah Pages berhasil, Ctrl+F5. Tidak perlu mengubah GAS atau menjalankan setup/verify ulang.
+
+Retest: buka Beranda, cek header/footer, klik Sinkronkan Data, cek loading dan waktu koneksi setelah respons, buka modul dan kembali. Data angka harus tetap sama jika database tidak berubah. Tidak ada pengujian penulisan ke database produksi.
+
+## Riwayat teknis RC2 (dipertahankan sebagai referensi)
+
 # Living Fiscal (LIFI) V1.1 RC2 — Phase 07 hotfix
 
 Baseline: V1.1 RC1 + Core Engine V1.6. Backend RC2: `1.7-public`.
