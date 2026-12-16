@@ -7,17 +7,17 @@
   <meta name="theme-color" content="#F4F6FA">
   <meta name="description" content="LIFI Living Fiscal – workspace pengelolaan anggaran.">
   <title>LIFI · Living Fiscal</title>
-  <link rel="icon" type="image/png" href="assets/favicon.png?v=090">
+  <link rel="icon" type="image/png" href="assets/favicon.png?v=100">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/tokens.css?v=090">
-  <link rel="stylesheet" href="css/components.css?v=090">
-  <link rel="stylesheet" href="css/layout.css?v=090">
-  <link rel="stylesheet" href="css/motion.css?v=090">
-<link rel="stylesheet" href="css/rka.css?v=090">
-<link rel="stylesheet" href="css/rko.css?v=090">
-<link rel="stylesheet" href="css/penjagaan.css?v=090">
+  <link rel="stylesheet" href="css/tokens.css?v=100">
+  <link rel="stylesheet" href="css/components.css?v=100">
+  <link rel="stylesheet" href="css/layout.css?v=100">
+  <link rel="stylesheet" href="css/motion.css?v=100">
+<link rel="stylesheet" href="css/rka.css?v=100">
+<link rel="stylesheet" href="css/rko.css?v=100">
+<link rel="stylesheet" href="css/penjagaan.css?v=100">
 </head>
 <body>
   <a class="skip" href="#main">Lewati ke konten</a>
@@ -97,7 +97,7 @@
           <div class="chart card">
             <div class="sectionhead">
               <div>
-                <h2>Fisik vs Keuangan</h2>
+                <h2>Target vs Realisasi Keuangan</h2>
                 <p id="periodnote">Monitoring kumulatif · TA 2027</p>
               </div>
               <div class="filters">
@@ -116,10 +116,9 @@
               <div class="emptychart"><b>Target dan realisasi belum tersedia</b><p>Grafik terisi setelah RKO dan data capaian tersedia.</p></div>
             </div>
             <div class="legend">
-              <span><i style="background:#a8d6c6"></i>Target keuangan</span>
-              <span><i style="background:#9ebde7"></i>Realisasi keuangan</span>
-              <span><i style="background:#c9b8e4"></i>Target fisik</span>
-              <span><i style="background:#edc3a9"></i>Realisasi fisik</span>
+              <span><i style="background:#a8d6c6"></i><span id="targetLegend">Target keuangan</span></span>
+              <span><i style="background:#9ebde7"></i><span id="actualLegend">Realisasi keuangan</span></span>
+              <p id="dashPolicy" class="muted"></p>
             </div>
           </div>
 
@@ -134,7 +133,7 @@
 
           <footer>
             <b>Biro Perekonomian · Sekretariat Daerah Provinsi Jawa Tengah</b><br>
-            Bagian KPKP2 &nbsp; · &nbsp; Living Fiscal 2027 · V0.8 RKO Planner
+            Bagian KPKP2 &nbsp; · &nbsp; Living Fiscal 2027 · V1.0 Dashboard Integration RC1
           </footer>
         </section>
 
@@ -151,13 +150,13 @@
   
 
   
-  <script defer src="js/config.js?v=090"></script>
-  <script defer src="js/api.js?v=090"></script>
-  <script defer src="js/dashboard.js?v=090"></script>
-  <script defer src="modules/xlsx.js?v=090"></script>
-  <script defer src="modules/rka.js?v=090"></script>
-  <script defer src="modules/rko.js?v=090"></script>
-  <script defer src="modules/penjagaan.js?v=090"></script>
-  <script defer src="js/app.js?v=090"></script>
+  <script defer src="js/config.js?v=100"></script>
+  <script defer src="js/api.js?v=100"></script>
+  <script defer src="js/dashboard.js?v=100"></script>
+  <script defer src="modules/xlsx.js?v=100"></script>
+  <script defer src="modules/rka.js?v=100"></script>
+  <script defer src="modules/rko.js?v=100"></script>
+  <script defer src="modules/penjagaan.js?v=100"></script>
+  <script defer src="js/app.js?v=100"></script>
 </body>
 </html>
