@@ -1,38 +1,44 @@
-# Living Fiscal V1.1 RC1 — Phase 07 Final Testing & Release
+# Living Fiscal (LIFI) V1.1 RC2 — Phase 07 hotfix
 
-Baseline: LIFI V1.0 Dashboard Integration RC1 + Core 1.5-public. Update frontend to V1.1 RC1 and Core to 1.6-public. This is a **release candidate**, not a verified live release. Retains the existing 21 database tabs, DB_TRANSAKSI A:S + optional T, public mode, light theme, RKA/RKO and transaction history. No new schema reset, no automatic policy activation.
+Baseline: V1.1 RC1 + Core Engine V1.6. Backend RC2: `1.7-public`.
+This package keeps the existing GitHub frontend, public gateway, light theme, 21-tab schema, and previous transactions. The additions to multi-item SPJ are stored within the existing `DB_TRANSAKSI` column T JSON array; no new sheet or column is required. Existing rows are read without migration or reset. Do not run setup or import master again.
 
-## Pemasangan
-1. Backup spreadsheet, Apps Script dan repository. Sebaiknya uji pada salinan database dengan gateway tersendiri. Jangan gunakan data SPJ rahasia pada aplikasi publik.
-2. Ganti seluruh isi CoreEngine.gs dengan `LIFI_Phase7_CoreEngine_V16.txt`. Jangan mengganti Code.gs atau MasterData.gs; jangan menjalankan setup/import ulang.
-3. Simpan lalu jalankan `verifyFinalRelease()` dari editor Apps Script. Log Phase 5, 6 dan 7 akan muncul. Target akhir: phase 7, core 1.6-public, tabs 21, rows 117 (jika RKA tidak berubah), invalidTransactions 0, multiItemInvalid 0, rkoOver 0, rkoTarget = guardTarget, ok true. Nilai transaksi, target, dan komitmen mengikuti data sebenarnya. Jika gagal, berhenti dan periksa log.
-4. Manage deployments → edit deployment lama → New version → Deploy. URL /exec tetap sama. Tidak perlu mengaktifkan ulang mode publik apabila sudah aktif. Jangan jalankan enableFinalRealizationPolicy() sampai kebijakan disetujui.
-5. Ekstrak ZIP frontend ke root repository `V-LAB23/living-financial`; timpa file yang sama. Pertahankan js/config.js dengan URL gateway yang sesuai; paket ini mempertahankan endpoint V1.0. Commit dan tunggu Pages selesai, lalu Ctrl+F5. Footer: V1.1 Final Release RC1.
+## Install
+1. Back up the spreadsheet and old source; ideally test on a separate copy with its own deployment.
+2. Replace only `CoreEngine.gs` using `LIFI_Phase7_CoreEngine_V17.txt`. Keep `Code.gs`, `MasterData.gs` and existing properties. Save.
+3. Run `verifyFinalRelease` in GAS. Expect `phase:7`, `core:1.7-public`, `tabs:21`, `rows:117` for the current dataset, `invalidTransactions:0`, `multiItemInvalid:0`, `rkoOver:0`, `rkoTarget===guardTarget`, `ok:true`. Real amounts depend on stored data.
+4. Manage deployments > Edit > New version > Deploy. Existing endpoint stays unchanged.
+5. Extract ZIP at repository root. Replace all frontend files including modules, css and js. Preserve your actual gateway config in `js/config.js` if it differs from the RC1 package. Commit message: `Fix LIFI V1.1 RC2 - RKO and flexible SPJ`. Wait for Pages deployment, then Ctrl+F5. Assets use cache version 112.
 
-## R21–R30 dan visual
-- R21: Enter/Tab langsung pindah sel (Shift untuk arah sebaliknya) jika alokasi valid, tanpa menunggu GAS. Esc mengembalikan nilai yang terakhir dikirim/diantrekan. Input huruf dan alokasi melampaui pagu tetap ditolak.
-- R22: antrean single-flight, snapshot perubahan terakhir digabung dalam jeda 320 ms; jika pengguna lanjut mengetik saat request berjalan, snapshot berikutnya menunggu dan dikirim menggunakan revisi server terbaru. Tidak membuat versi baru setiap Enter. Status tersimpan hanya setelah server mengonfirmasi. Jangan tutup perangkat sebelum status Tersimpan.
-- R23: antrean dan payload yang masih menunggu konfirmasi disimpan ke localStorage. Saat refresh, sistem membandingkan versi RKA, RKO, revisi, dan payload yang mungkin telah diterima server. Antrean kompatibel dipulihkan otomatis; konflik memblokir edit, mempertahankan cadangan lokal, menawarkan file pemulihan sebelum membuang edit. Jika localStorage tidak tersedia, tampil peringatan dan browser memberi peringatan keluar. Jangan mengandalkan recovery untuk perangkat berbeda atau jika data browser dihapus. LocalStorage dibagi antar tab dari origin yang sama; gunakan satu tab per browser selama mengedit. Data server tetap dilindungi pemeriksaan revisi. Edit yang belum dikirim dengan Enter tidak otomatis disimpan ke server.
-- R24: optimasi GAS tanpa menghapus validasi: pembacaan DB_RKO digunakan ulang dalam request autosave, konfirmasi readback blok draf yang diubah, pembacaan ulang SPJ dari baris yang disimpan saja. Audit log, script lock, validasi pagu/volume, idempotensi dan pemeriksaan revisi dipertahankan. Tidak menjanjikan waktu simpan GAS tertentu.
-- R25: modal editor SPJ tetap terbuka selama request. Tombol dan input dikunci, spinner + pesan Menyimpan SPJ. Setelah server mengonfirmasi, form editor ditutup dan daftar SPJ + matriks diperbarui. Jika gagal, form dipertahankan, tombol Coba lagi; ID yang sama menghindari SPJ ganda. Jangan reload saat SPJ menyimpan. Navigasi/sinkronisasi tidak menghapus editor yang sedang terbuka.
-- R26: referensi tetap opsional, helper “Nomor bukti, nomor kuitansi, atau nomor dokumen SPJ. Kosongkan apabila belum tersedia.”
-- R27–R28: setelah ringkasan dan referensi, pilih Draf / Final tanpa perubahan / Final dengan perubahan. Draf: final null; tanpa perubahan: final per item = awal; dengan perubahan: koreksi nominal per item, otomatis diisi dari nominal awal atau final lama. Transaksi lama yang final tetapi belum dimasukkan realisasi dapat mempertahankan statusnya melalui opsi khusus data lama. Checkbox lama diganti dengan status; kebijakan realisasi global tetap berlaku. Multi-item tetap satu SPJ, ID yang sama ketika edit.
-- R29: Buku Penjagaan otomatis menampilkan RKO aktif; jika tidak ada, ambil draf terbaru dari RKA aktif dan tandai “RKO (draf)” / pratinjau. Tidak ada input manual pada kolom RKO, tidak mengaktifkan draf secara otomatis.
-- R30: verifikasi perbandingan target antara Dashboard dan Buku Penjagaan, integrasi target, komitmen, nominal final, dan jumlah transaksi. Dashboard tetap menampilkan pratinjau ketika kebijakan belum diaktifkan; spreadsheet tetap mengikuti kebijakan.
-- Visual: nominal, total, judul status, peringatan dan aksi utama diperkuat dengan bold; hijau gelap untuk final/tersimpan, amber untuk draf/koreksi, merah untuk invalid. Tema pastel dan light mode dipertahankan. Form responsif.
+## R31–R45
+- R31: Cell candidate is separate from committed plan. Invalid Enter/Tab blocks movement and queue; local validation shows maximum. Valid Enter moves immediately. Invalid edit abandoned via mouse blur reverts to prior valid value.
+- R32: Esc cancels uncommitted cell input and focuses the table, leaving input mode.
+- R33–34: Backspace deletes digits across thousand separators; Delete clears entire cell and queues zero. Valid edited cell also commits on blur. Wait for Tersimpan before closing browser; local durable queue recovery remains in place. If old local invalid edits cause conflict, preserve/export local recovery and resolve before discarding.
+- R35: Rp/Vol converts exactly if possible. If impossible due to decimal precision, confirmation allows clearing the 12 months for that detail and choosing the new mode; cancelling retains old data. No silent rounding. RKO still has strict limits per detail.
+- R36: Remove RKO column from Buku Penjagaan matrix; RKO preview remains in summary/dialog and Dashboard.
+- R37: Live SPJ card warning and save gating. Non-DL budget/volume excess blocks save. DL item excess is amber warning; account excess red and blocks save.
+- R38: DL departure, return, duration in inclusive calendar days, and nights. Duration sets return date, dates update duration. Dates stay within TA 2027. Dates are independent of month book. Old account-only transactions require detail selection to record new multi-day duration.
+- R39: Transport defaults to manual total; alternative breakdown (ticket, toll, taxi/online, rental default Rp350,000, other) or kilometer × actual price. Rental default can be changed to zero. Only selected input mode contributes to total.
+- R40: Disable form autocomplete for description/reference; browser may override this hint. Browser history and stored SPJ transactions are not deleted.
+- R41: One commitment amount per matrix cell (final amount if supplied, initial otherwise). Green only if all transactions are marked included/final; yellow if any pending. Count only on hover/focus; click to see individual status/amounts. Global official realization policy remains unchanged.
+- R42: Deletion persists as zero; refresh Dashboard after server acknowledgment and reload guard data if no dialog is open. Dashboard uses RKO active if set, otherwise latest draft. An existing active RKO is intentionally not overwritten by draft edits.
+- R43: For Buku Penjagaan DL only, excess planned item volume/nominal allowed if aggregate of existing commitments + new SPJ stays within the same account in the same SSK/unit. No borrowing across SSK/accounts. Backend checks cap under existing locking. Non-DL retains strict limits.
+- R44: Remove `utm_*` query parameters on app startup; preserve other query parameters/hash.
+- R45: Item input mode, volume, actual unit price, amount, transportation details and trip end date persist in existing JSON. Actual price never updates RKA/RKO. Volume × actual price must equal initial nominal in whole rupiah. Manual amount has no volume. Final correction changes financial amount; initial price/volume remain as submitted.
 
-## Audit di deployment aktual
-Gunakan data simulasi pada salinan, hapus setelah selesai. Jangan mengubah data produksi hanya untuk mengetes.
-1. RKO: masukkan Rp150.000 pada item dengan pagu memadai, Enter; kursor pindah langsung. Masukkan beberapa sel berturut-turut. Tunggu status Tersimpan, Ctrl+F5; semua nominal tetap. Uji refresh segera setelah Enter; antrean harus pulih dan status Tersimpan kemudian muncul. Uji huruf, paste tidak valid, Rp/Vol, nominal berlebih, perpindahan subbagian, dan Esc. Uji koneksi putus sementara dengan DevTools dan pulihkan; jangan membuang edit yang belum dipastikan tersimpan. Konflik perangkat lain tidak boleh menimpa data.
-2. Buku Penjagaan: pindah Subbagian; pastikan kolom RKO mengambil angka dari RKO aktif atau draf pratinjau. Buat satu SPJ dengan dua item; isi nominal/volume, biarkan referensi kosong. Pilih Draf. Klik simpan, amati loading, form tertutup setelah konfirmasi, jumlah SPJ = 1; draf terlihat di matriks sebagai komitmen. Refresh dan edit transaksi yang sama: Final tanpa perubahan; nominal otomatis sama dengan awal, jumlah SPJ tetap 1. Edit lagi: Final dengan perubahan; koreksi satu item, total diperbarui. Coba referensi seperti 001/KWT/2027. Pastikan nilai final dan komitmen benar, periksa DB_TRANSAKSI A:T dan riwayat.
-3. Dashboard: pilih unit dan bulan transaksi; cocokkan target kumulatif, komitmen, final, SPJ count dan grafik. Bandingkan pratinjau dengan data server. Belum mengaktifkan kebijakan resmi. Uji bulan berikutnya untuk akumulasi, hapus transaksi simulasi.
-4. Jalankan verifyFinalRelease() kembali, pastikan ok true dan tidak ada kesalahan di log. Periksa UI mobile dan desktop aktual, latensi GAS, serta cadangan database. Phase 7 baru dinyatakan selesai setelah audit aktual.
+## Acceptance tests (test data only)
+1. RKO: type huge value, Enter/Tab must remain in cell; correct and Enter, then immediate navigation. Esc reverts uncommitted edits. Backspace one digit; Delete clears. Wait for saved, refresh. Verify Dashboard becomes zero if all draft RKO values for selected period are zero and no active RKO exists.
+2. RKO: switch exact Rp150,000 at Rp15,000/unit to Vol 10; switch back. Test nonexact nominal: confirm clear or cancel. Check draft persists.
+3. Non-DL: input over remaining volume/pagu, card red, cannot save. Change to valid, save.
+4. DL: hotel plan 1 × Rp750,000, input 2 × Rp600,000. Item warning, allowed within same SSK/account ceiling. Add transportation breakdown or manual total; check no double-count, confirm excessive account total blocked. Dates 5–6 Jan = 2 days / 1 night. Save and reopen to verify metadata persists.
+5. SPJ: save draft, same final or corrected final. Check single total per cell, all-final green, mixed or draft yellow, count on hover. Confirm old transactions intact. Clean up simulation transactions via normal UI, not by deleting database rows.
+6. UTM: open with `?utm_source=example#guard`; confirm address is clean and correct page is retained.
 
-## Uji internal (simulasi)
-- Node syntax check seluruh frontend dan Core: PASS.
-- Chromium menggunakan HTML/JS/CSS aktual yang dimuat inline dan API/storage simulasi: Enter pindah sebelum server menjawab, input berikutnya selama request, penggabungan antrean, pemulihan state antrean saat startup setelah konfirmasi sebelumnya, final tanpa perubahan, koreksi nominal, spinner/kunci tombol, simpan satu SPJ multi-item: PASS. Navigasi URL file langsung dibatasi lingkungan; pengujian inline tidak melakukan akses GAS sebenarnya.
-- Node mock Sheets: update RKO draf, readback, retry idempoten, konflik revisi, pagu; pratinjau RKO Buku Penjagaan; simpan draf, final dan koreksi multi-item, konfirmasi baris, jumlah SPJ tidak ganda; agregasi Dashboard dan kebijakan: PASS.
-- Deployment GAS, latensi nyata, refresh browser dengan localStorage asli, persistensi Sheets sebenarnya, audit lengkap dan aktivasi RKO/realisasi global: PENDING. Tidak ada perubahan pada aplikasi live dari paket ini.
+## Tests run in development
+- Node syntax check frontend scripts and Core Engine.
+- Node simulated sheets: original RKO save/retry/conflict, over-budget rejection, draft clear reaches snapshot, old SPJ and finalization, trip actual price + flexible volume, transportation sum, dates, account cap and non-DL cap.
+- Chromium with mocked API: RKO instant navigation, queue in flight, invalid Enter, Esc, Backspace, Delete, mode switch, refresh recovery; SPJ same/correction, trip dates, price, transportation detail, single amount and color.
+- Live GAS/Sheets and real GitHub Pages deployment were not run by assistant. Verify actual persistence, latency, access, and data correctness after install. Do not activate official realization policy automatically.
 
-## Akses publik
-Siapa pun yang memiliki URL bisa membaca/mengubah data melalui endpoint yang diizinkan. Catatan anonim tidak mengidentifikasi pelaku. Gunakan data nonrahasia, backup rutin dan satu tab edit per browser. `disablePublicAccess()` tersedia pada editor. Aplikasi publik tidak setara dengan sistem terautentikasi.
+## Security note
+Current public read/write design is retained per project baseline. Anyone who knows the endpoint may be able to change data; do not use for official financial transactions or private data until authorization and access policy are verified. Backup database first.

@@ -1,3 +1,4 @@
+{const u=new URL(location.href);let changed=false;for(const k of [...u.searchParams.keys()])if(/^utm_/i.test(k)){u.searchParams.delete(k);changed=true;}if(changed)history.replaceState(history.state,'',u.pathname+u.search+u.hash);}
 let active='home',selectedGroup=0;
 const $=id=>document.getElementById(id);
 function renderSkeleton(id){const heads=id==='rka'?['Rincian belanja','Volume','Satuan','Harga satuan','Pagu']:['Jenis belanja','Pagu',...months.map(x=>x.slice(0,3)),'Total','Sisa'];return `<div class="tablewrap" tabindex="0" aria-label="Contoh struktur tabel"><table><thead><tr>${heads.map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${['ATK','Bahan Cetak','Makan Minum Rapat','Honorarium','Perjalanan Dinas'].map(s=>`<tr><td>${s}</td>${Array(heads.length-1).fill('<td>—</td>').join('')}</tr>`).join('')}</tbody></table></div>`;}
