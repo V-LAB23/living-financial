@@ -10,3 +10,5 @@
 /* Phase 7: high-contrast financial status without replacing the pastel theme. */
 .rka-banner span:last-child{font-weight:750;color:#205f50}.rka-notice{font-weight:700;color:#205f50}.rka-notice.bad{color:#a32626}.rko-table .rko-ssk td,.rko-table .rko-total td{font-weight:750}.rko-table .rko-leaf [data-total],.rko-table .rko-leaf [data-remain]{font-weight:650;font-variant-numeric:tabular-nums}.rko-table .rko-over [data-remain],.rko-table .rko-over [data-total],.over-budget{color:#ae2424!important;font-weight:800!important}.rko-help b{color:#205f50}.rka-btn.primary{font-weight:750}
 .rko-cell.invalid:focus{outline-color:#bd2929;color:#a32626;background:#fee8e8}.rko-cell.invalid{font-weight:700}
+
+.rko-account .rko-month-pct{display:block;font-size:11px;font-weight:700;color:#376b56;margin-top:3px}.rko-account.rko-over .rko-month-pct{color:#a32626}#rkoExportScope{max-width:160px}
