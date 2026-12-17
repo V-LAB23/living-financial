@@ -10,3 +10,7 @@
 
 .guard-people{position:relative;border:1px solid #dce4df;border-radius:9px;padding:10px;background:#fff}.guard-people summary{cursor:pointer;font-weight:650;color:#255f55;overflow-wrap:anywhere}.guard-people-panel{padding-top:10px;display:grid;gap:8px}.guard-people-list{max-height:160px;overflow:auto;display:grid;gap:5px}.guard-people-add{display:flex;gap:6px}.guard-people-add input{flex:1;min-width:0}.guard-people-panel small{font-size:11px;color:#65736e}.guard-items[hidden],#lumpAmounts[hidden]{display:none!important}
 .guard-form select[name="entryMode"]{width:100%;max-width:100%}
+
+.guard-people-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid #dce4df;padding-top:9px;color:#526575;font-size:12px;font-weight:650}
+.guard-people-footer button{flex-shrink:0}
+@media(prefers-reduced-motion:no-preference){.guard-people[open] .guard-people-panel{animation:guard-people-in .16s ease-out}@keyframes guard-people-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}}

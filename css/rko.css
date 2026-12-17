@@ -12,3 +12,40 @@
 .rko-cell.invalid:focus{outline-color:#bd2929;color:#a32626;background:#fee8e8}.rko-cell.invalid{font-weight:700}
 
 .rko-account .rko-month-pct{display:block;font-size:11px;font-weight:700;color:#376b56;margin-top:3px}.rko-account.rko-over .rko-month-pct{color:#a32626}#rkoExportScope{max-width:160px}
+
+/* V1.3 RC2: consistent full-cell inputs, clear three-level hierarchy. */
+#rkoWorkspace .rko-table .rko-col-month{width:155px}
+#rkoWorkspace .rko-leaf{height:64px}
+#rkoWorkspace .rko-leaf td:first-child b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.25;overflow-wrap:anywhere}
+#rkoWorkspace .rko-leaf td:first-child small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.25}
+#rkoWorkspace .rko-leaf td:has(.rko-cell){height:64px;position:relative;padding:0;background:#fff9e6}
+#rkoWorkspace .rko-leaf td:has(.rko-cell.invalid){background:#ffe4e4}
+#rkoWorkspace .rko-cell{position:absolute;inset:0;width:100%;height:100%;box-sizing:border-box;padding:6px 8px;background:transparent;line-height:1.3}
+#rkoWorkspace .rko-cell:focus{background:white}
+#rkoWorkspace .rko-cell.invalid{background:#ffe4e4}
+#rkoWorkspace .rko-ssk td,#rkoWorkspace .rko-account td{height:52px;box-sizing:border-box;padding-block:7px}
+#rkoWorkspace .rko-month-amount{display:block;line-height:1.3;white-space:nowrap;font-size:13px}
+#rkoWorkspace .rko-ssk .rko-month-amount{font-weight:800;color:#57364b}
+#rkoWorkspace .rko-account .rko-month-amount{font-weight:650;color:#315744}
+#rkoWorkspace .rko-month-pct{display:block;font-size:11px;line-height:1.25;font-weight:600;margin-top:3px;color:#376b56}
+#rkoWorkspace .rko-ssk .rko-month-pct{color:#89536f}
+#rkoWorkspace .rko-month-pct.is-zero,#rkoWorkspace .rko-recap .is-zero{color:#78858b;font-weight:500}
+#rkoWorkspace .rko-over .rko-month-pct,#rkoWorkspace .rko-over .rko-month-amount{color:#a32626}
+#rkoWorkspace .rko-recap td{padding-block:7px;font-size:12px;line-height:1.3}
+#rkoWorkspace .rko-recap-0 td{border-top:1px solid #c6d0d6}
+#rkoWorkspace .rko-recap-1{background:#f4f1f5;color:#95425f}
+#rkoWorkspace .rko-recap-2{background:#f0f3f6;color:#725096}
+#rkoWorkspace .rko-recap-3{background:#e3ebf1;color:#24384d;font-weight:800}
+#rkoWorkspace .rko-recap-3 td{border-bottom:2px solid #c5d0d9;font-size:13px}
+
+/* RC3: total unit distinct from the four neutral SSK recap rows. */
+.rko-unit-footer{--unit-strong:#245e52;--unit-light:#dceee7;--unit-deep:#b9dbcf;--unit-text:#205e4e}
+.rko-unit-footer.rko-unit-lav{--unit-strong:#674b85;--unit-light:#eee5f7;--unit-deep:#d7c4ec;--unit-text:#523b70}
+.rko-unit-footer.rko-unit-blue{--unit-strong:#355e89;--unit-light:#e1edf9;--unit-deep:#bcd5ef;--unit-text:#294e77}
+.rko-unit-footer.rko-unit-peach{--unit-strong:#945334;--unit-light:#fbe8dd;--unit-deep:#f4d0b9;--unit-text:#764026}
+#rkoWorkspace .rko-unit-footer .rko-total{background:var(--unit-strong);color:white}
+#rkoWorkspace .rko-unit-footer .rko-recap{background:var(--unit-light);color:var(--unit-text);font-weight:750}
+#rkoWorkspace .rko-unit-footer .rko-recap-3{background:var(--unit-deep);font-weight:800}
+#rkoWorkspace .rko-unit-footer .rko-total td{border-top:3px solid white;padding-block:10px}
+#rkoWorkspace .rko-unit-footer .rko-recap td{border-bottom:1px solid var(--unit-deep)}
+#rkoWorkspace .rko-unit-footer .rko-recap .is-zero{color:var(--unit-text);opacity:.75}
