@@ -1,3 +1,27 @@
+# LIFI V1.3 RC3 — RKO & SPJ
+
+Backend: Core Engine V1.9 tetap. Tidak perlu deploy GAS.
+
+## Pemasangan dari RC1 Master Pegawai atau RC2
+1. Ekstrak ZIP. Jangan upload ZIP sebagai file website.
+2. Di GitHub buka folder modules, Add file > Upload files. Upload rko.js, rko-export.js, penjagaan.js dari folder modules hasil ekstrak. Commit: `RC3 - Update RKO and SPJ modules`.
+3. Di GitHub buka folder css, upload components.css, rko.css, penjagaan.css dari folder css hasil ekstrak. Commit: `RC3 - Update table and SPJ styles`.
+4. Kembali ke root repository, upload index.html dan README.md dari hasil ekstrak. Commit: `Release LIFI V1.3 RC3`.
+5. Pastikan Actions deployment hijau. Refresh. Sidebar harus menampilkan Frontend V1.3 RC3, dan chip pada halaman RKO/Buku Penjagaan harus bertuliskan RC3. Semua URL aset di index memiliki v=133.
+
+## Retest
+- RKO: 4 baris rekap tiap SSK, tetap terlihat saat dilipat. Tiga SSK = 12 baris, ditambah 4 baris rekap total unit. Total dihitung dari nominal seluruh SSK dibagi pagu unit, tidak menjumlahkan persentase.
+- Persentase bulanan pada baris SSK dan rekening, bukan per barang.
+- Draf terakhir: mode Vol jika konversi nominal tepat; tidak mengubah versi aktif/historis. Migrasi sekali per RKA per browser pada RC3. Jika nominal tidak tepat, mode Rp tetap. Tunggu Tersimpan.
+- SPJ DL baru: default gelondongan. Peserta: tombol Konfirmasi tepat di bawah daftar.
+- Excel: 4 baris rekap per SSK dan total unit berwarna, rumus dan format persentase.
+
+Uji Chromium dengan aset JS/CSS dari paket yang diinlining dan API simulasi: 12+4 baris, fold, nominal total unit, konversi mode, default gelondongan, tombol Konfirmasi. XLSX diuji struktur, formula dan format. Navigasi HTTP lokal diblokir lingkungan pengujian; deployment GitHub/GAS aktual belum teruji.
+
+Catatan: akses publik tetap seperti versi sebelumnya; nama peserta dapat terlihat oleh publik. Jangan memuat data yang tidak diizinkan untuk dipublikasikan.
+
+---
+
 # LIFI V1.1 RC3 — Header Dashboard & Footer
 
 Update frontend saja; Core Engine V1.7 tetap. Baseline: ZIP V1.1 RC2, bukan preview One Screen. Tidak ada perubahan skema database, API, kalkulasi, modul RKA/RKO/Buku Penjagaan, ukuran grafik, kartu statistik, kartu modul, atau parallax. Scroll tetap diperbolehkan.
@@ -87,3 +111,12 @@ Frontend only. Core Engine V1.8 remains unchanged. Default TANBUNAK; cards for e
 
 ## V1.3 RC1 — master pegawai supplement
 46 unique names loaded from the supplied Excel file; no NIP, rank, position, or other columns included. Roster available across units. Names embedded in the frontend become public when published to GitHub Pages; publish only with authorization. Custom names remain browser-local until selected on a saved SPJ. Backend V1.9 unchanged. Only penjagaan.js, its index cache version, and README changed.
+
+## V1.3 RC2 — R62–R66
+- RKO: persentase bulanan pada baris SSK dan rekening, tanpa persentase per rincian. Empat baris rekap setiap SSK dan rekap unit tetap tersedia. Rekap mencakup semua rekening SSK, termasuk ketika pencarian aktif atau baris dilipat.
+- Mode Vol: ketika draf terbaru yang dapat diedit dibuka pertama kali di browser ini, rincian Rp kosong dan rincian Rp yang dapat dikonversi tepat dan masih valid diubah ke Vol melalui antrean autosave. Nilai rupiah bulanan tetap sama. Rincian tidak dapat dikonversi tetap Rp. Versi aktif/historis dan pemulihan antrean lama tidak dimigrasi otomatis. Penanda migrasi disimpan per RKA di browser; browser lain dapat menjalankan migrasi lagi. Tunggu status Tersimpan. Mode Rp tetap dapat dipilih sesudahnya.
+- RKO Excel: persentase bulanan per SSK dan rekening, empat baris rekap per SSK, serta total dan rekap unit. Semua rekap berasal dari formula nominal, bukan rata-rata persen.
+- Peserta DL: master 46 nama tetap; tombol Konfirmasi menutup dropdown, pilihan dipertahankan. SPJ DL baru default Gelondongan; transaksi lama mempertahankan metode asli, non-DL tetap per item.
+- Input kuning seragam, nominal dominan, persentase lebih kecil, nol redup, rekap kumulatif tegas. CSS tambahan dibatasi pada workspace terkait.
+- Instalasi: backup, ekstrak ZIP, timpa frontend GitHub. Pertahankan js/config.js jika URL Gateway telah diubah. Commit `Fix LIFI V1.3 RC2 - RKO recap and SPJ defaults`, tunggu Pages, Ctrl+F5. Tidak perlu deploy ulang GAS V1.9.
+- Pengujian lokal: Chromium dengan HTML, API, penyimpanan lokal dan UUID simulasi. Uji konversi tepat/tidak tepat, rekap, lipat SSK, tinggi sel, ekspor XLSX, default gelondongan dan konfirmasi peserta. Pengujian aktual GAS dan browser produksi masih diperlukan. Nama dan transaksi masih dapat terlihat publik sesuai arsitektur sebelumnya; jangan masukkan informasi yang tidak boleh dipublikasikan.
