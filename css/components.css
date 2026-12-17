@@ -133,3 +133,16 @@ th{background:var(--lav);color:#334155}
 @media(max-width:1450px){.headright .avatar{display:none}.profile{max-width:95px}#authToggle{padding:7px 10px}}
 
 .lifi-build{font-size:11px;font-weight:700;color:#255f55;margin-top:5px;letter-spacing:.02em}
+
+/* RC4: summary cards only. Distinct planning and execution metrics. */
+#rkoWorkspace .summary-unit,#guardWorkspace .summary-unit{gap:5px;align-content:start;min-height:0;padding:12px 14px;line-height:1.3}
+.summary-unit .summary-label{opacity:.84;font-weight:500;margin-top:1px}
+.summary-unit>strong{font-variant-numeric:tabular-nums;margin-bottom:3px}
+.summary-pair{display:flex;align-items:baseline;justify-content:space-between;gap:5px 9px;flex-wrap:wrap;min-width:0}
+.summary-pair b{font-size:12px;font-weight:750;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.summary-progress{height:6px;display:flex;gap:0;background:#ffffff85;border-radius:8px;overflow:hidden;margin:4px 0 2px;min-width:0}
+.summary-progress i{display:block;flex:none;height:100%;background:#27846c;transition:width .18s ease}
+.summary-progress.partial i{background:currentColor;color:#b18437}.summary-progress.danger i{background:#b92a2a}.summary-progress .summary-pending{background:#c59635}.summary-progress.danger .summary-pending{background:#b92a2a}
+.rka-kpis .summary-progress{background:#e6ece9;margin-top:7px}.summary-unit .summary-balance{border-top:1px solid #233d3022;padding-top:5px;font-weight:650;overflow-wrap:anywhere}
+.summary-good{color:#23634e!important}.summary-spj{color:#825b20}.summary-danger,.rka-kpis .over-budget{color:#b32626!important}
+@media(prefers-reduced-motion:reduce){.summary-progress i{transition:none}}

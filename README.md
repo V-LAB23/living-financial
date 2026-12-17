@@ -120,3 +120,10 @@ Frontend only. Core Engine V1.8 remains unchanged. Default TANBUNAK; cards for e
 - Input kuning seragam, nominal dominan, persentase lebih kecil, nol redup, rekap kumulatif tegas. CSS tambahan dibatasi pada workspace terkait.
 - Instalasi: backup, ekstrak ZIP, timpa frontend GitHub. Pertahankan js/config.js jika URL Gateway telah diubah. Commit `Fix LIFI V1.3 RC2 - RKO recap and SPJ defaults`, tunggu Pages, Ctrl+F5. Tidak perlu deploy ulang GAS V1.9.
 - Pengujian lokal: Chromium dengan HTML, API, penyimpanan lokal dan UUID simulasi. Uji konversi tepat/tidak tepat, rekap, lipat SSK, tinggi sel, ekspor XLSX, default gelondongan dan konfirmasi peserta. Pengujian aktual GAS dan browser produksi masih diperlukan. Nama dan transaksi masih dapat terlihat publik sesuai arsitektur sebelumnya; jangan masukkan informasi yang tidak boleh dipublikasikan.
+
+## V1.3 RC4 — R68–R72
+- RKO: target input tahunan = pagu RKA; input, progres, sisa/kelebihan per unit dan keseluruhan. Tidak mengubah validasi atau mekanisme penyimpanan.
+- Buku Penjagaan: Pagu, Total SPJ Berjalan (draf + final), Realisasi Berjalan (final masuk realisasi), Sisa tersedia (pagu − total SPJ). Progress bar menunjukkan final dan belum realisasi. Status pratinjau tetap dipertahankan.
+- Beranda: hanya ganti label Komitmen SPJ menjadi Total SPJ Berjalan; cakupan bulan tetap mengikuti filter.
+- Upload modules/rko.js, modules/penjagaan.js, js/dashboard.js, css/components.css, index.html dan README.md. Core Engine V1.9 tetap.
+- Uji RC4: sintaks JS seluruh file, Chromium dengan API dan storage simulasi: nominal dan persentase ringkasan RKO/Buku Penjagaan, kelebihan input 105%, serta pemilihan unit. Live GAS/GitHub tidak diuji.
