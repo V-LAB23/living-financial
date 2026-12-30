@@ -47,7 +47,7 @@ document.addEventListener('visibilitychange',syncMotion);motion.addEventListener
 setupDashboard();document.body.classList.remove('dark');try{localStorage.removeItem('lifi-theme')}catch{};tick();setInterval(tick,1000);route();window.addEventListener('hashchange',route);
 // Public dashboard: load once on arrival, refresh on demand. No login or polling.
 let refreshBusy=false,dashboardRefreshPending=false;
-const errors={GATEWAY_NOT_SET:'Gateway belum dikonfigurasi pada js/config.js.',PUBLIC_DISABLED:'Akses publik belum diaktifkan pada Apps Script.',INVALID_RESPONSE:'Respons bukan JSON LIFI yang valid. Periksa deployment /exec.',NETWORK_ERROR:'Koneksi gagal. Periksa deployment GAS.',SERVER_ERROR:'Gateway gagal membaca data. Periksa log Apps Script.'};
+const errors={GATEWAY_NOT_SET:'Gateway belum dikonfigurasi pada js/config.js.',PUBLIC_DISABLED:'Akses publik belum diaktifkan pada Apps Script.',INVALID_RESPONSE:'Respons bukan JSON LIFI yang valid. Periksa deployment /exec.',NETWORK_ERROR:'Koneksi gagal. Periksa deployment GAS.',BUSY_RETRY:'Server sibuk melayani pengguna lain. Coba lagi sebentar.',SERVER_ERROR:'Gateway gagal membaca data. Periksa log Apps Script.'};
 function errMsg(e){return errors[e.message]||(e.name==='AbortError'?'Koneksi terlalu lama. Coba lagi.':e instanceof TypeError?'Koneksi gagal (network/CORS). Periksa URL dan deployment.':String(e.message||'Gagal'));}
 function connectionStatus(state,message){const el=$('connText');el.textContent=message;el.closest('.hero-connection').dataset.state=state;}
 function syncButton(busy){const b=$('refreshData');b.disabled=busy;b.setAttribute('aria-busy',String(busy));$('syncLabel').textContent=busy?'Menyinkronkan…':'Sinkronkan Data';if(busy)connectionStatus('busy','Menyinkronkan spreadsheet…');}
