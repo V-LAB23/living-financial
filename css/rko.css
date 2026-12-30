@@ -49,3 +49,16 @@
 #rkoWorkspace .rko-unit-footer .rko-total td{border-top:3px solid white;padding-block:10px}
 #rkoWorkspace .rko-unit-footer .rko-recap td{border-bottom:1px solid var(--unit-deep)}
 #rkoWorkspace .rko-unit-footer .rko-recap .is-zero{color:var(--unit-text);opacity:.75}
+
+/* RC5: explicit multi-user recovery; preserve existing matrix styling. */
+.rko-conflicts { border:1px solid #e7b991; border-radius:12px; padding:12px; background:#fff8ef; color:#71431f; margin:10px 0; }
+.rko-conflicts[hidden], #rkoBackup[hidden] {display:none!important}
+.rko-conflict-head,.rko-conflict-actions { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.rko-conflict-head { justify-content:space-between; }
+.rko-conflicts p { font-size:13px; margin:7px 0; }
+.rko-recover-list { max-height:310px; overflow:auto; margin:8px 0; }
+.rko-recover-row { background:white; border:1px solid #e6d6c7; border-radius:8px; padding:10px; margin:6px 0; font-size:13px; }
+.rko-recover-row label { display:inline-flex; align-items:center; gap:5px; margin:5px 14px 3px 0; }
+.rko-recover-row small { display:block; line-height:1.5; }
+.rko-row-conflict td:first-child { box-shadow:inset 4px 0 #c47c29; background:#fff2d9; }
+#rkoImport[hidden] {display:none!important}
